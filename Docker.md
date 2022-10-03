@@ -105,3 +105,8 @@ ENTRYPOINT [ "/root/flaskfarm/run.sh" ]
 ```
 
 
+## lets
+
+```
+certbot certonly -d mydns.com -d *.mydns.com --manual --preferred-challenges dns --server https://acme-v02.api.letsencrypt.org/directory
+```
