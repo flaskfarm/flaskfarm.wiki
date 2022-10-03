@@ -1,3 +1,10 @@
+# 버전
+
+  도커는 일반버전과, 개발용 버전 두 개가 있다.  
+  개발버전은 일반버전에 code-server, rclone, ffmpeg 와 같은 일부 툴들이 추가로 설치된 버전으로 nginx reverse proxy를 이용하여 연결되는 상황을 가정하여 만들어졌다.
+
+  일반버전으로도 설치스크립트를 통해 개발용과 동일하게 만들 수 있으니 별차이 없다.
+
 # 기본
 ```
 docker run -d \
@@ -17,7 +24,7 @@ docker run -d \
 -v /:/host \
 -v /mnt:/mnt \
 --privileged \
-flaskfarm/flaskfarm:4.0-dev
+flaskfarm/flaskfarm:4.0
 ```
 
   * -v /:/host   
@@ -41,11 +48,60 @@ docker run -d \
 -v /:/host \
 -v /mnt:/mnt \
 --privileged \
-flaskfarm/flaskfarm:4.0-dev
+flaskfarm/flaskfarm:4.0
 ```
 
   보통 `-p` 옵션으로 포트를 매핑하여 사용하는 브릿지 모드와 `--network host` 옵션으로 사용하는 호스트 모드를 많이 사용한다.
 
   호스트 모드는 도커 포트 그대로 호스트가 사용하기 때문에 동일한 컨테이너는 포트가 동일하기 때문에 하나씩만 호스트 모드로 사용해야 한다.
   
+
+# Dockerfile
+  * 일반
+
+```
+FROM ubuntu:22.04
+LABEL maintainer="flaskfarm <flaskfarm@gmail.com>"
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ                  Asia/Seoul
+ENV RUNNING_TYPE   docker
+COPY ./flaskfarm.sh /root
+RUN chmod +x /root/flaskfarm.sh \
+    && bash /root/flaskfarm.sh prepare \
+    && bash /root/flaskfarm.sh install
+RUN rm /root/flaskfarm.sh
+    
+ENV LANG                ko_KR.UTF-8
+ENV LANGUAGE            ko_KR.UTF-8
+ENV LC_ALL              ko_KR.UTF-8
+WORKDIR /root/flaskfarm
+EXPOSE 9999
+ENTRYPOINT [ "/root/flaskfarm/run.sh" ]
+```
+
+  * 개발
+```
+FROM ubuntu:22.04
+LABEL maintainer="flaskfarm <flaskfarm@gmail.com>"
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ                  Asia/Seoul
+ENV RUNNING_TYPE   docker
+COPY ./flaskfarm.sh /root
+RUN chmod +x /root/flaskfarm.sh \
+    && bash /root/flaskfarm.sh prepare \
+    && bash /root/flaskfarm.sh install
+RUN bash /root/flaskfarm.sh install_tool
+RUN rm /root/flaskfarm.sh
+COPY .vscode /root/flaskfarm/.vscode
+    
+ENV LANG                ko_KR.UTF-8
+ENV LANGUAGE            ko_KR.UTF-8
+ENV LC_ALL              ko_KR.UTF-8
+WORKDIR /root/flaskfarm
+EXPOSE 9999
+ENTRYPOINT [ "/root/flaskfarm/run.sh" ]
+```
+
 
