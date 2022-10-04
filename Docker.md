@@ -1,5 +1,8 @@
 # 버전
 
+  https://hub.docker.com/repository/docker/flaskfarm/flaskfarm
+
+
   도커는 일반 버전과, 개발(용) 버전 두 개가 있다.  
   개발 버전은 일반 버전에 code-server, rclone, ffmpeg 와 같은 일부 툴들이 추가로 설치된 버전으로 nginx reverse proxy를 이용하여 연결되는 상황을 가정하여 만들어졌다.
 
