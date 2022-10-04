@@ -2,7 +2,7 @@
 
 
   * python 3.9 & pip 설치
-  * pip install virtualenv 설치  
+  * virtualenv 패키지 설치  
   * 가상환경에서 flaskfarm 설치 및 실행
 
 
@@ -59,7 +59,20 @@ C:\work\FF\.venv\lib\site-packages\apscheduler\util.py:436: PytzUsageWarning: Th
    WARNING: This is a development server. Do not use it in a production deployment.
    Use a production WSGI server instead.
  * Debug mode: off
-
+```
 
 설정된 포트로 웹 접속
 
+# 기타
+
+  * 최소 패키지만 설치된다.  
+    보통 termux, entware 등 제한된 환경에서도 제공되는 패키지만 포함된다.
+  * 추가 패키지는 아래 명령으로 설치해준다.  
+  `pip install -r C:\work\FF\.venv\lib\site-packages\flaskfarm\files\requirements_major.txt` 
+  * celery 실행은 새창에서 아래 명령을 수정하여 사용  
+  `celery -A flaskfarm.main.celery worker -l info -P gevent --config_filepath=C:\work\FF\config.yaml --running_type=native`  
+  config.yaml 에서 `use_celery=true`로 설정
+
+  * 업데이트도 pip로 수행  
+  `pip install --upgrade FlaskFarm'
+  
