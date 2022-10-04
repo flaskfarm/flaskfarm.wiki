@@ -21,7 +21,7 @@
   ![](https://media.discordapp.net/attachments/631112094015815681/1026566077829886023/unknown.png)
 
 
-  6. CTRL + SHIFT + P  누른 후 python select interpreter 선택  
+  6. CTRL+SHIFT+P  누른 후 python select interpreter 선택  
   Python 3.9.14 /bin/python 선택
 
   ![](https://media.discordapp.net/attachments/631112094015815681/1026566714651066439/unknown.png)
@@ -43,21 +43,21 @@
 
 # 기타
 
-  - config.yaml 에서 `debug: true` / `use_reloader: true` 를 설정하면 소스 변경시 자동으로 다시 시작한다.
+  - config.yaml 에서 `debug: true` / `use_reloader: true` 를 설정하면 소스 변경 시 자동으로 다시 시작한다.
   - 파일 자동 저장 기능이 켜져 있는 경우 의도하지 않게 재시작 할 수 있으니 설정 변경이 필요하다.
-  - flask debug모드에서는 메인 프로세스가 실행되고, fork 된 프로세스가 실행된다.   
-    즉 처음에 두 번 실행되는게 맞다.  
-    reload 될 경우 다시 fork하여 실행.  
+  - flask debug 모드에서는 메인 프로세스가 실행되고, fork 된 프로세스가 실행된다.   
+    즉 처음에 두 번 실행되는 게 맞다.  
+    reload 될 경우 다시 fork 하여 실행.  
   - `reload: true`인 경우 종료나, 재시작은 동작하지 않는다.
   - 실행영역에 celery 실행 환경도 있다.  
-    celery task 개발시 Flask 실행, celery 실행을 각각 해야 한다.  
+    celery task 개발 시 Flask 실행, celery 실행을 각각 해야 한다.  
    `service redis start`로 redis를 계속 켜놓는다.
-  - pylance 확장은 설치 되지 않는다.
+  - pylance 확장은 설치되지 않는다.
     자동완성이나 사용하지 않고 import 된 것들 표시 같은 기능은 사용할 수 없기 때문에 code-server를 주 개발 IDE로 하기에는 부족하다.
   - 기존 플러그인 수정시 폴더를 변경하거나 git 동작을 하지 않도록 해야 한다.
   - 로딩 시간 단축을 위해 사용하는 플러그인들만 로딩하도록 config.yaml 을 설정한다.
-  - config.yaml 파일 위치를 지정할 수 있고, 그 안에 데이터 경로, 실행 port 지정이 가능하기 때문에 앱 실행중에도 테스트 경로로 개발 할 수 있다.
-    다만, celery의 경우 redis 를 추가로 실행 해야 하기 때문에 조금 더 설정이 필요하다.
+  - config.yaml 파일 위치를 지정할 수 있고, 그 안에 데이터 경로, 실행 port 지정이 가능하기 때문에 앱 실행 중에도 테스트 경로로 개발 할 수 있다.
+    다만, celery의 경우 redis 를 추가로 실행해 줘야 해서 조금 더 설정이 필요하다.
 
 
 
