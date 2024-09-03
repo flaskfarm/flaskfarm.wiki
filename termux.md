@@ -20,7 +20,7 @@ chmod 777 ff.sh
 실행 후 Z를 눌러 스크립트 업데이트.  이후에는 ff로 실행
 
 ## 설치
-<img src="https://i.imgur.com/BA1VoIv.png" width="70%" height="70%" />
+<img src="https://i.imgur.com/BA1VoIv.png" width="20%" height="20%" />
 
 - 0 입력. 권한 설정 및 중간에 엔터 한번 입력할 수 있음
 - 1 입력. 20분~30분 정도 소요
